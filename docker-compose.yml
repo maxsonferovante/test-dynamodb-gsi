@@ -1,0 +1,21 @@
+
+
+
+services:
+  ministack:
+    image: ministackorg/ministack:full
+    ports:
+      - "4566:4566" # LocalStack default
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DYNAMODB_ENDPOINT=http://ministack:4566
+      - TF_VAR_localstack_endpoint=http://ministack:4566
+      - PAGINATION_SECRET_KEY=_LjCKHbsDEQ8wV_zV3yDh_zxTqnPPKG5t2Fxg7SyB8c=
+    depends_on:
+      - ministack
